@@ -1,0 +1,135 @@
+/* FUENTES */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Poiret+One&display=swap');
+
+/* VARIABLES Y RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+#root {
+  color: var(--text);
+  padding: 6rem 3rem
+}
+
+:root {
+  --bg: #cdcfc0;
+  --btn: #f1ebe5;
+  --surface: #423f32; 
+  --text: #231f20; 
+  --btn-warning: #db6464; 
+  --btn-clean: #b4e2a0;
+  --cormount: 'Cormorant Garamond', serif;
+  --poiret: 'Poiret One', cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: var(--cormount);
+  font-weight: 300;
+  line-height: 1.7;
+  font-size: 14px; 
+  color: var(--text);
+}
+/* NAVBAR */
+nav {
+  background-color: var(--bg);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center; 
+  padding: 1rem 3rem;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--btn);
+}
+
+nav h1 {
+  font-family: var(--cormount);
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+}
+
+nav ul {
+  display: flex; 
+  list-style: none; 
+  gap: 1rem;
+}
+
+nav ul a {
+  font-size: 1.2rem;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  color: var(--surface); 
+  transition: color 0.3s ease;
+  font-weight: 700;
+}
+
+nav ul a:hover{
+  color: var(--text);
+}
+
+
+/* HAMBURGUESA */
+.btn-hamburguesa {
+  display: none;
+  background: none;
+  border: 1px solid var(--btn);
+  color: var(--text);
+  font-size: 1.2rem;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+
+.mobile {
+  display: none;
+}
+
+/* TABLERO */ 
+
+.columna{
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+/* RESPONSIVE LINKS */
+
+@media (max-width: 900px) {
+  .escritorio {
+    display: none;
+  }
+
+  .btn-hamburguesa {
+    display: block;
+  }
+
+  .mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--btn);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bg);
+    padding: 1rem 0;
+  }
+
+  .mobile li a {
+    display: block;
+    padding: 1rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .mobile li a:hover {
+    color: var(--btn);
+    background: var(--surface);
+  }
+}
