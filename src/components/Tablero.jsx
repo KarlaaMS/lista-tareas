@@ -1,5 +1,11 @@
 import ColumnaCategoria from './ColumnaCategoria'
-function Tablero ({tareas, categorias, toggleCompletada, eliminarTarea, editarTarea, agregarCategoria, eliminarCategoria, editarCategoria, borrarTodo, abrirModalTarea}) {
+function Tablero ({tareas, categorias, toggleCompletada, eliminarTarea, editarTarea, agregarCategoria, eliminarCategoria, editarCategoria, borrarTodo, abrirModalTarea, filtro}) {
+
+    const tareasFiltradas = tareas.filter(tarea => {
+        if (filtro === 'pendientes') return !tarea.toggleCompletada
+        if (filtro === 'completas') return tarea.toggleCompletada
+        return true; // Todas
+    })
     return (
         <div className="tablero">
             {categorias.map((categoria) => (

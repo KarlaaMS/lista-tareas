@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import { MdDelete, MdEdit } from "react-icons/md";
+import { AiOutlineMore } from "react-icons/ai";
+
+
 
 function MenuTresPuntos({ categoria, eliminarCategoria, editarCategoria }) {
   const [menuAbierto, setMenuAbierto] = useState(false)
@@ -7,8 +11,8 @@ function MenuTresPuntos({ categoria, eliminarCategoria, editarCategoria }) {
 
   return (
     <div className="menu-container">
-      <button onClick={() => setMenuAbierto(!menuAbierto)}>
-        ⋯
+      <button id="boton-tresPuntos" onClick={() => setMenuAbierto(!menuAbierto)}>
+        <AiOutlineMore/>
       </button>
 
       {menuAbierto && (
@@ -29,7 +33,7 @@ function MenuTresPuntos({ categoria, eliminarCategoria, editarCategoria }) {
                   setMenuAbierto(false)
                 }}>Guardar</button>
               </div>
-            : <button onClick={() => setModoRenombrar(true)}>✏️ Renombrar</button>
+            : <button onClick={() => setModoRenombrar(true)}><MdEdit/> Renombrar</button>
           }
 
           {/* Opción eliminar */}
@@ -38,7 +42,7 @@ function MenuTresPuntos({ categoria, eliminarCategoria, editarCategoria }) {
               eliminarCategoria(categoria)
               setMenuAbierto(false)
             }
-          }}>🗑️ Eliminar columna</button>
+          }}><MdDelete />Eliminar columna</button>
 
         </div>
       )}

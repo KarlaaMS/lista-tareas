@@ -6,6 +6,7 @@ export function useTareas(){
     const [nextId, setNextId] = useState(1); // ID para la siguiente tarea, incremental
     const [categorias, setCategorias] = useState(['Sin Categoría']) // Lista de categorías
     const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Sin Categoría') // Categoría seleccionada en el select
+    const [filtro, setFiltro] = useState('todas') // Filtro de las tareas
 
     /* CARGA DE LOCALSTORAGE */
 
@@ -122,6 +123,8 @@ export function useTareas(){
         categorias, 
         textoArea, 
         categoriaSeleccionada, 
+        filtro, 
+        setFiltro, 
         setTareas, 
         setTextoArea, 
         setCategoriaSeleccionada, 

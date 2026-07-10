@@ -13,6 +13,8 @@ function App() {
     categorias, 
     textoArea, 
     categoriaSeleccionada, 
+    filtro, 
+    setFiltro, 
     setTareas, 
     setTextoArea, 
     setCategoriaSeleccionada, 
@@ -39,6 +41,12 @@ function App() {
   return (
     <>
     <Navbar/>
+    <BarraAcciones
+      onAbrirModal={() => setModalAbierto(true)}
+      borrarTodo={borrarTodo}
+      filtro={filtro}
+      setFiltro={setFiltro}
+    />
     <Tablero
       tareas={tareas}
       categorias={categorias}
@@ -50,6 +58,7 @@ function App() {
       editarCategoria={editarCategoria}
       borrarTodo={borrarTodo}
       abrirModalTarea={abrirModalTarea}
+      filtro={filtro}
     />
     <ModalAgregar
       isOpen={modalAbierto}
@@ -70,10 +79,6 @@ function App() {
       editarTarea={editarTarea}
       eliminarTarea={eliminarTarea}
       categorias={categorias}
-    />
-    <BarraAcciones
-      onAbrirModal={() => setModalAbierto(true)}
-      borrarTodo={borrarTodo}
     />
 </>
   )

@@ -39,14 +39,14 @@ function ModalAgregar({ isOpen, onClose, categorias, textoArea, setTextoArea, ca
 
         {/* Input para nueva categoría */}
         {mostrarInputCategoria && (
-            <div>
+            <div className="agregar">
                 <input
                     type="text"
                     placeholder="Nueva Categoría"
                     value={nuevaCategoria}
                     onChange={(e) => setNuevaCategoria(e.target.value)}
                 />
-                <button onClick={() => {
+                <button className="btn-categoria" onClick={() => {
                     agregarCategoria(nuevaCategoria)
                     setCategoriaSeleccionada(nuevaCategoria)
                     setNuevaCategoria('')
@@ -54,7 +54,7 @@ function ModalAgregar({ isOpen, onClose, categorias, textoArea, setTextoArea, ca
                 }}>Agregar Categoría</button>
             </div>
         )}
-        <button onClick={() => {
+        <button className="btn-guardar" onClick={() => {
             agregarTarea()
             onClose()
         }}>Guardar</button>

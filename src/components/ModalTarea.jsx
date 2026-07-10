@@ -20,7 +20,7 @@ function ModalTarea({ isOpen, onClose, tarea, toggleCompletada, editarTarea, eli
         }
 
         <div className="modal-botones">
-          <button 
+          <button className="btn-completar"
             disabled={modoEdicion} // ← se inhabilita en modo edición
             onClick={() => {toggleCompletada(tarea.id);
               onClose()
@@ -28,7 +28,7 @@ function ModalTarea({ isOpen, onClose, tarea, toggleCompletada, editarTarea, eli
           >Completar</button>
         
 
-          <button onClick={() => {
+          <button className="btn-editar" onClick={() => {
             if (modoEdicion) {
               editarTarea(tarea.id, textoEditado, categoriaEditada)
               setModoEdicion(false)
@@ -41,7 +41,7 @@ function ModalTarea({ isOpen, onClose, tarea, toggleCompletada, editarTarea, eli
             {modoEdicion ? 'Guardar Cambios' : 'Editar'}
           </button>
 
-                      {modoEdicion && (
+            {modoEdicion && (
               <select 
                 value={categoriaEditada} 
                 onChange={(e) => setCategoriaEditada(e.target.value)}
@@ -52,7 +52,7 @@ function ModalTarea({ isOpen, onClose, tarea, toggleCompletada, editarTarea, eli
               </select>
             )}
             
-          <button 
+          <button className="btn-eliminar"
             disabled={modoEdicion}
             onClick={() => {eliminarTarea(tarea.id);
               onClose()
