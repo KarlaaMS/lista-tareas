@@ -4,6 +4,8 @@ import {useTareas} from './hooks/useTareas'
 import Navbar from './components/Navbar'
 import Tablero from './components/Tablero'
 import ModalAgregar from './components/ModalAgregar'
+import ModalTarea from './components/ModalTarea'
+import BarraAcciones from './components/BarraAcciones'
 
 function App() {
   const {
@@ -26,6 +28,14 @@ function App() {
   } = useTareas() // Hook personalizado para manejar el estado de tareas y categorías
 
   const [modalAbierto, setModalAbierto] = useState(false) 
+  const [modalTareaAbierto, setModalTareaAbierto] = useState(false)
+  const [tareaActiva, setTareaActiva] = useState(null)
+
+  const abrirModalTarea = (tarea) => {
+  setTareaActiva(tarea)
+  setModalTareaAbierto(true)
+}
+
   return (
     <>
     <Navbar/>
@@ -39,6 +49,7 @@ function App() {
       eliminarCategoria={eliminarCategoria}
       editarCategoria={editarCategoria}
       borrarTodo={borrarTodo}
+      abrirModalTarea={abrirModalTarea}
     />
     <ModalAgregar
       isOpen={modalAbierto}
@@ -51,11 +62,20 @@ function App() {
       agregarTarea={agregarTarea}
       agregarCategoria={agregarCategoria}
     />
-    <button onClick={() => setModalAbierto(true)}>
-  Agregar Nueva Tarea
-</button>
-    </>
-      )
+    <ModalTarea
+      isOpen={modalTareaAbierto}
+      onClose={() => setModalTareaAbierto(false)}
+      tarea={tareaActiva}
+      toggleCompletada={toggleCompletada}
+      editarTarea={editarTarea}
+      eliminarTarea={eliminarTarea}
+      categorias={categorias}
+    />
+    <BarraAcciones
+      onAbrirModal={() => setModalAbierto(true)}
+      borrarTodo={borrarTodo}
+    />
+</>
+  )
 }
-
 export default App

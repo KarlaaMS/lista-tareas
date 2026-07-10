@@ -1,7 +1,8 @@
 import { AiOutlineMore } from "react-icons/ai";
 import TareaItem from "./TareaItem";
+import MenuTresPuntos from "./MenuTresPuntos";
 
-function ColumnaCategoria({ categoria, tareas, toggleCompletada, eliminarTarea, editarTarea, eliminarCategoria, editarCategoria }) {
+function ColumnaCategoria({ categoria, tareas, toggleCompletada, eliminarTarea, editarTarea, eliminarCategoria, editarCategoria, abrirModalTarea }) {
 
   const tareasPendientes = tareas.filter(t => !t.completada)
   const tareasCompletas = tareas.filter(t => t.completada)
@@ -13,7 +14,11 @@ function ColumnaCategoria({ categoria, tareas, toggleCompletada, eliminarTarea, 
       <div className="columna-header">
         <h3>{categoria}</h3>
         {categoria !== 'Sin Categoría' && (
-          <button><AiOutlineMore /></button> 
+          <MenuTresPuntos 
+            categoria={categoria} 
+            eliminarCategoria={eliminarCategoria} 
+            editarCategoria={editarCategoria} 
+          />
         )}
       </div>
 
@@ -26,7 +31,9 @@ function ColumnaCategoria({ categoria, tareas, toggleCompletada, eliminarTarea, 
           tarea={tarea} 
           toggleCompletada={toggleCompletada} 
           editar={editarTarea} 
-          eliminar={eliminarTarea} />
+          eliminar={eliminarTarea} 
+          abrirModalTarea={abrirModalTarea}
+          />
         ))}
       </div>
 
@@ -34,7 +41,7 @@ function ColumnaCategoria({ categoria, tareas, toggleCompletada, eliminarTarea, 
       <div>
         <p>Completas</p>
         {tareasCompletas.map(tarea => (
-          <TareaItem key={tarea.id} tarea={tarea} toggleCompletada={toggleCompletada} />
+          <TareaItem key={tarea.id} tarea={tarea} toggleCompletada={toggleCompletada} abrirModalTarea={abrirModalTarea}/>
         ))}
       </div>
 

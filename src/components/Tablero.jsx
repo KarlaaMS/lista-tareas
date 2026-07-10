@@ -1,5 +1,5 @@
 import ColumnaCategoria from './ColumnaCategoria'
-function Tablero ({tareas, categorias, toggleCompletada, eliminarTarea, editarTarea, agregarCategoria, eliminarCategoria, editarCategoria, borrarTodo}) {
+function Tablero ({tareas, categorias, toggleCompletada, eliminarTarea, editarTarea, agregarCategoria, eliminarCategoria, editarCategoria, borrarTodo, abrirModalTarea}) {
     return (
         <div className="tablero">
             {categorias.map((categoria) => (
@@ -13,6 +13,7 @@ function Tablero ({tareas, categorias, toggleCompletada, eliminarTarea, editarTa
                     eliminarCategoria={eliminarCategoria}
                     editarCategoria={editarCategoria}
                     borrarTodo={borrarTodo}
+                    abrirModalTarea={abrirModalTarea}
                 />
             ))}  
         </div>
